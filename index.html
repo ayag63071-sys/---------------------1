@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار الفصل الأول - تأخر الكلام (مستوى متقدم إلى صعب)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            color: #f1f5f9;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 30px 25px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid #334155;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            text-align: center;
+            color: #facc15;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #94a3b8;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .question-card {
+            background: #0f172a;
+            border-radius: 28px;
+            padding: 18px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+            transition: 0.2s;
+            border-right: 6px solid #facc15;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .q-num {
+            background: #facc15;
+            color: #0f172a;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .options {
+            list-style: none;
+            margin-bottom: 18px;
+            padding-right: 10px;
+        }
+
+        .options li {
+            margin-bottom: 12px;
+            background: #1e293b;
+            padding: 10px 16px;
+            border-radius: 60px;
+            transition: 0.1s;
+            cursor: pointer;
+            border: 1px solid #334155;
+        }
+
+        .options li.selected {
+            background: #2d3a5e;
+            border-color: #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+        }
+
+        .options li:hover {
+            background: #334155;
+        }
+
+        .check-btn {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-top: 5px;
+            margin-left: 15px;
+            font-family: inherit;
+            box-shadow: 0 1px 3px black;
+        }
+
+        .check-btn:hover {
+            background: #2563eb;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 32px;
+            background: #1e293b;
+        }
+
+        .correct-fb {
+            color: #4ade80;
+            background: #14532d70;
+        }
+
+        .wrong-fb {
+            color: #f87171;
+            background: #7f1d1d70;
+        }
+
+        hr {
+            margin: 8px 0;
+            border-color: #334155;
+        }
+
+        .score-area {
+            position: sticky;
+            top: 20px;
+            background: #020617cc;
+            backdrop-filter: blur(12px);
+            width: fit-content;
+            margin: 0 auto 25px auto;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 1px solid #facc15;
+            text-align: center;
+        }
+
+        button.reset-all {
+            display: block;
+            margin: 30px auto 0 auto;
+            background: #facc15;
+            color: #0f172a;
+            border: none;
+            padding: 12px 28px;
+            font-weight: bold;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        button.reset-all:hover {
+            background: #eab308;
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #62748c;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 18px;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .options li {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧠 اختبار الفصل الأول</h1>
+    <div class="sub">📖 طبيعة اللغة والكلام ووظائفها ومراحل تطورها | مستوى متقدم + صعب</div>
+    <div class="score-area" id="scoreDisplay">✅ النتيجة: 0 / 20</div>
+
+    <div id="questionsContainer"></div>
+    <button class="reset-all" id="resetAllBtn">🔄 إعادة تعيين الاختبار بالكامل</button>
+    <footer>• لكل سؤال زر check خاص به • اختر الإجابة ثم اضغط check لمعرفة الصح والخطأ • الأسئلة مصممة لقياس الفهم العميق</footer>
+</div>
+
+<script>
+    // أسئلة الفصل الأول – مستوى فوق متوسط إلى صعب (20 سؤال)
+    const questions = [
+        { text: "وفقًا لابن خلدون في المقدمة، فإن الطبيعة الإنسانية التي تستلزم وجود اللغة ترتبط بـ:", options: ["الحاجة للسيطرة على البيئة", "الغريزة الدينية", "الطبيعة المدنية (الإنسان مدني بطبعه)", "الحاجة إلى تسجيل التاريخ"], correct: 2, explanation: "أشار ابن خلدون إلى أن الإنسان مدني بطبعه، أي لا يمكنه العيش منفردًا ويحتاج وسيلة تواصل وهي اللغة." },
+        { text: "أي من مستويات اللغة يهتم بدراسة البناء الداخلي للكلمة (جذور، أوزان، صيغ)؟", options: ["المستوى النحوي (Syntax)", "المستوى الصرفي (Morphology)", "المستوى الدلالي (Semantics)", "المستوى الفونولوجي (Phonology)"], correct: 1, explanation: "المستوى الصرفي هو دراسة بنية الكلمة الداخلية من جذور وأوزان، بينما النحوي يهتم بتركيب الجملة." },
+        { text: "أي الوظائف التالية للغة تشير إلى استخدامها كأداة للتعبير عن الإنتاج الفكري كالقصص والأشعار وما يعكس انفعالات الفرد؟", options: ["الوظيفة التنظيمية", "الوظيفة التخيليه", "الوظيفة الأخبارية", "الوظيفة الاستكشافية"], correct: 1, explanation: "الوظيفة التخيليه (التي ذكرها الزراد وغيره) تعني التعبير عن الإنتاج الفكري الأدبي والشعري." },
+        { text: "منطقة بروكا (Broca's area) في الدماغ مسؤولة بشكل رئيسي عن:", options: ["فهم معاني الكلمات واستقبال اللغة", "تنظيم أنماط النطق والتحكم في عضلات الكلام", "معالجة النغمات غير اللغوية", "تخزين الذاكرة البصرية"], correct: 1, explanation: "منطقة بروكا مسؤولة عن تنظيم أنماط النطق وبناء الجمل والتحكم في عضلات النطق (اللغة التعبيرية)." },
+        { text: "حسب نظرية 'الفترة الحرجة' لاكتساب اللغة، فإن:", options: ["اكتساب اللغة يحدث فقط خلال العام الأول فقط", "إصابة الفص الأيسر بعد البلوغ يمكن تعويضه بسهولة تامة", "الطفل يمكنه نقل مراكز اللغة للفص الأيمن إذا حدث تلف بالفص الأيسر قبل البلوغ", "الفترة الحرجة تنتهي بعمر 5 سنوات تمامًا"], correct: 2, explanation: "النظرية تشير إلى أنه قبل البلوغ يستطيع الدماغ نقل مراكز اللغة للفص الأيمن (مرونة عصبية)، بعكس الإصابة بعد البلوغ." },
+        { text: "في مرحلة 'الجملة المكونة من كلمتين' (Two-word stage)، ما الذي يميز لغة الطفل غالبًا؟", options: ["استخدام حروف الجر والضمائر بدقة", "جمل طويلة ومعقدة نحوياً", "لغة تشبه البرقيات (Telegraphic speech) بحذف الكلمات الوظيفية", "التركيز على الأفعال فقط دون أسماء"], correct: 2, explanation: "في مرحلة الكلمتين، يحذف الطفل الكلمات الوظيفية (حروف الجر، الضمائر) ويبقي على كلمات المحتوى الأساسية، وتسمى لغة التلغراف." },
+        { text: "أي من الحالات التالية تُعد مثالاً على 'اضطراب الكفاءة اللغوية' لدى الأطفال؟", options: ["طفل عمره 4 سنوات لا ينطق أي كلمة مطلقاً", "طفل عمره 5 سنوات لديه قواعد لغوية خاصة به وثبت عند مستوى طفل سنتين", "طفل فقد القدرة على الكلام بعد حادث في عمر 10 سنوات", "طفل عمره 3 سنوات يعاني من ضعف سمع بسيط"], correct: 1, explanation: "اضطراب الكفاءة اللغوية يعني أن الطفل لديه قواعد خاصة وغير نمطية وثابتة، ولا يكتسب اللغة بشكل طبيعي مع العمر." },
+        { text: "ما الذي تقيسه اختبارات 'المتابعة اللفظية' (verbal sequencing) في تقييم تأخر الكلام؟", options: ["قوة عضلات النطق فقط", "قدرة الطفل على نطق أصوات معزولة", "جمع عينات لغوية من خلال ترديد أيام الأسبوع أو أشهر السنة", "فهم الطفل للقصص المسموعة"], correct: 2, explanation: "يستخدم الأخصائي أيام الأسبوع أو الشهور أو الألوان الأساسية ليطلب من الطفل ترديدها، ويجمع عينات لغوية من نطقه." },
+        { text: "في سياق وظائف اللغة، 'الوظيفة النفعية' تعني:", ["مساعدة الفرد في إشباع حاجاته ورغباته", "تنظيم أولويات الأفعال", "استكشاف البيئة", "نقل التراث بين الأجيال"], correct: 0, explanation: "الوظيفة النفعية تعني استخدام اللغة كأداة لإشباع الحاجات والرغبات والتعبير عما يريده الفرد من البيئة." },
+        { text: "أي أنواع 'الحبسة الكلامية' يظهر فيها المريض بطلاقة كلامية لكن كلامه فارغ من المعنى ولا يستطيع فهم المعنى الكلي للجملة؟", options: ["حبسة بروكا (Broca)", "حبسة فيرنيك (Wernicke)", "حبسة التوصيل", "حبسة التسمية"], correct: 1, explanation: "حبسة فيرنيك تتميز بطلاقة كلامية ولكن بدون معنى (جمل فارغة)، وفهم ضعيف للغة بسبب تلف في المنطقة المسؤولة عن الفهم." },
+        { text: "أي العوامل التالية وفق المحكات المكتشفة لتأخر الكلام يعد مؤشرًا خطيرًا إذا لم يظهر عند الطفل في عمر 12 شهرًا؟", options: ["استخدام الجمل البسيطة", "المناغاة المتكررة", "استخدام الإيماءات (كالاشارة)", "فهم الأوامر المركبة"], correct: 2, explanation: "من المحكات: عدم استخدام الإيماءات في سن 12 شهرًا (مثل الإشارة بأصبعه) يعد مؤشرًا مبكرًا للتأخر اللغوي." },
+        { text: "حسب تقسيم 'أورن وشو' للمرحلة قبل اللغوية، أي مرحلة تأتي بعد 'المناغاة' مباشرة؟", options: ["مرحلة الصراخ", "مرحلة التقليد", "مرحلة المعاني", "صراخ موجه"], correct: 1, explanation: "تسلسل المراحل عند أورن وشو: صراخ ← صراخ موجه ← مناغاه ← تقليد ← معاني." },
+        { text: "ما هو المكون الأساسي الذي تركز عليه 'النظرية البنوية' (Structural theory) في اكتساب اللغة؟", options: ["الميكانزمات الفطرية فقط", "التفاعل الاجتماعي فقط", "الطريقة المنظمة التي تنمو بها اللغة من كلمة إلى جمل معقدة", "المحفزات البيئية والسلوكية فقط"], correct: 2, explanation: "النظرية البنوية تركز على كيفية تطور اللغة بشكل منظم ومتسلسل (كلمة - كلمتان - جمل) باتباع قواعد لغوية واضحة." },
+        { text: "أي مما يلي ليس من الوظائف الأساسية لمنطقة فيرنيك (Wernicke)؟", options: ["استقبال النبضات السمعية", "إعداد المعاني وتفسير المفردات", "التحكم المباشر في عضلات الحنجرة أثناء النطق", "الارتباط بمنطقة بروكا عبر حزمة من الألياف"], correct: 2, explanation: "التحكم المباشر بعضلات الحنجرة هو وظيفة منطقة بروكا والمناطق الحركية، أما فيرنيك فمسؤولة عن الفهم والتفسير السمعي." },
+        { text: "في مرحلة 'اللعب الصوتي أو المناغاة' (4-7 شهور)، أي من الخصائص التالية تصف الأصوات الصادرة؟", options: ["أصوات غير إرادية عبارة عن صراخ فقط", "ظهور السواكن والأصوات البلعومية والأنفية بشكل تجريبي عفوي", "اقتصار الأصوات على الحركات الشفوية فقط", "جمل كاملة المعنى لكن غير واضحة"], correct: 1, explanation: "في مرحلة المناغاة تظهر أصوات متنوعة (سواكن، أنفية، بلعومية) بشكل لعب تجريبي عفوي وليس تقليداً." },
+        { text: "أي من التالي يعتبر عيباً أو نقداً موجهاً لـ'الاتجاه السلوكي' في تفسير اكتساب اللغة؟", options: ["يركز على الفطرة فقط", "لا يمكنه تفسير قدرة الطفل على إنتاج جمل لم يسمعها من قبل", "يؤكد على الفترة الحرجة بشكل مبالغ فيه", "يتجاهل دور التعزيز تماماً"], correct: 1, explanation: "النقد الأساسي للسلوكيين أنهم لا يستطيعون تفسير الإبداع اللغوي (إنتاج جمل جديدة تماماً لم يتم تعزيزها أو تقليدها)." },
+        { text: "أي من هذه الاضطرابات يحدث بسبب تلف الحزمة العصبية الواصلة بين منطقة بروكا وفيرنيك، مع بقاء الطلاقة والاستيعاب طبيعيين نسبياً؟", options: ["حبسة بروكا", "حبسة فيرنيك", "الحبسة التوصيلية", "الحبسة الشاملة"], correct: 2, explanation: "الحبسة التوصيلية تنتج عن قطع الاتصال بين منطقتي بروكا وفيرنيك، فيعاني المريض من عدم القدرة على تكرار الكلام رغم طلاقة الفهم والكلام التلقائي." },
+        { text: "ماذا يقصد بـ 'اللغة الاستقبالية' (Receptive language) في مكونات اللغة؟", options: ["الأصوات والكلمات والجمل التي ينتجها الفرد", "التواصل غير اللفظي والمفردات الداخلية التي يفهمها الطفل دون نطق", "المهارات الحركية للسان والشفتين", "القدرة على كتابة الجمل"], correct: 1, explanation: "اللغة الاستقبالية تشمل فهم الإشارات، تعبيرات الوجه، والمفردات التي يتعرف عليها الطفل ويشير إليها بدون نطق." },
+        { text: "أي من العوامل التالية وفقًا للمحتوى يُعتبر من 'العوامل الأسرية' المؤثرة في تأخر الكلام؟", options: ["ارتفاع درجة حرارة الطفل", "مستوى معيشة الأسرة وكون الطفل وحيداً أو لديه أشقاء", "مشاهدة التلفاز لساعات طويلة", "عدد مرات تغيير المدرسة"], correct: 1, explanation: "العوامل الأسرية تشمل ترتيب الطفل (وحيد مقارنة بأسرة كبيرة) والظروف الاقتصادية والاجتماعية للأُسرة." },
+        { text: "أي من الآتي يصف بدقة دور 'التعزيز' (reinforcement) في النمو اللغوي كما ورد بالنص؟", options: ["التعزيز لا يؤثر إلا بعد سن السادسة", "التعزيز السلبي فقط هو المؤثر في تصحيح النطق", "ما يقدمه الوالدين من تدعيم وتشجيع يلعب دورًا أساسيًا في عملية النمو اللغوي", "التعزيز يؤدي دائمًا إلى تأخر الكلام"], correct: 2, explanation: "النص يؤكد أن تعزيز الوالدين وتشجيعهم للنطق الصحيح يلعب دورًا أساسيًا في النمو اللغوي، بينما عدم التعزيز يثبت الأخطاء." }
+    ];
+
+    let userSelections = new Array(questions.length).fill(null);     // index of selected option (0-3)
+    let questionStatus = new Array(questions.length).fill(false);    // true = تم الضغط على check
+    let correctCount = 0;
+
+    const questionsContainer = document.getElementById('questionsContainer');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+
+    function updateGlobalScore() {
+        let count = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (questionStatus[i] === true && userSelections[i] !== null && userSelections[i] === questions[i].correct) {
+                count++;
+            }
+        }
+        correctCount = count;
+        scoreDisplay.innerText = `✅ النتيجة: ${correctCount} / 20`;
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            const selectedIdx = userSelections[i];
+            const isChecked = questionStatus[i];
+            const isCorrectAnswer = (isChecked && selectedIdx !== null && selectedIdx === q.correct);
+            let fbText = '';
+            let fbClass = '';
+            if (isChecked) {
+                if (selectedIdx === null) {
+                    fbText = '⚠️ لم تختر إجابة';
+                    fbClass = 'wrong-fb';
+                } else if (selectedIdx === q.correct) {
+                    fbText = '✔️ إجابة صحيحة';
+                    fbClass = 'correct-fb';
+                } else {
+                    fbText = `❌ خطأ. الإجابة الصحيحة: ${q.options[q.correct]}`;
+                    fbClass = 'wrong-fb';
+                }
+            }
+
+            // build options html
+            let optionsHtml = '';
+            q.options.forEach((opt, optIndex) => {
+                let isSelected = (selectedIdx === optIndex);
+                let selectedClass = isSelected ? 'selected' : '';
+                optionsHtml += `<li data-qidx="${i}" data-oidx="${optIndex}" class="${selectedClass}">${String.fromCharCode(65+optIndex)}- ${opt}</li>`;
+            });
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="question-text">
+                    <span class="q-num">${i+1}</span>
+                    <span>${q.text}</span>
+                </div>
+                <ul class="options">
+                    ${optionsHtml}
+                </ul>
+                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <button class="check-btn" data-qidx="${i}">🔍 check</button>
+                    <div class="feedback ${fbClass}">${fbText}</div>
+                </div>
+            `;
+            questionsContainer.appendChild(card);
+        }
+
+        // attach event listeners to options
+        document.querySelectorAll('.options li').forEach(li => {
+            li.addEventListener('click', (e) => {
+                const qidx = parseInt(li.dataset.qidx);
+                const oidx = parseInt(li.dataset.oidx);
+                if (questionStatus[qidx] === true) return; // if already checked, لا يمكن تغيير الإجابة
+                userSelections[qidx] = oidx;
+                renderQuestions();  // re-render to reflect selection highlight
+            });
+        });
+
+        // attach check buttons
+        document.querySelectorAll('.check-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const qidx = parseInt(btn.dataset.qidx);
+                if (userSelections[qidx] === null) {
+                    questionStatus[qidx] = true; // marked as checked but no answer
+                } else {
+                    questionStatus[qidx] = true;
+                }
+                updateGlobalScore();
+                renderQuestions(); // re-render to show feedback & lock options after check
+            });
+        });
+    }
+
+    function resetExam() {
+        userSelections = new Array(questions.length).fill(null);
+        questionStatus = new Array(questions.length).fill(false);
+        correctCount = 0;
+        updateGlobalScore();
+        renderQuestions();
+    }
+
+    document.getElementById('resetAllBtn').addEventListener('click', resetExam);
+
+    // initial render
+    renderQuestions();
+    updateGlobalScore();
+</script>
+</body>
+</html>
